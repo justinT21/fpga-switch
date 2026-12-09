@@ -1,14 +1,14 @@
 import interfaces::*;
 
 module rgmii_phy_if (
+    input clk_i,
+    input rst_ni,
     input rgmii_phy_i_t phy_i,
     input speed_t phy_speed_i,
-    input rst_ni,
-    input clk_i,
     input gmii_mac_tx_t mac_i,
-    output logic mac_clk_en_o,
     output gmii_mac_rx_t mac_o,
-    output rgmii_phy_o_t phy_o
+    output rgmii_phy_o_t phy_o,
+    output logic mac_clk_en_o
 );
   // RX Logic
   logic rx_ctl_neg;
@@ -31,7 +31,7 @@ module rgmii_phy_if (
   logic tx_ctl_pos, tx_ctl_neg, tx_clk_pos, tx_clk_neg;
   logic [3:0] txd_pos, txd_neg;
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : blockName
+  always_ff @(posedge clk_i or negedge rst_ni) begin : timing_logic
     if (!rst_ni) begin
       clk_div_cnt  <= '0;
       tx_clk_pos   <= 1'b0;
