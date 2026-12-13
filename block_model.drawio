@@ -1,10 +1,10 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="wMtQMwUrQFwmKm_32B-M">
-    <mxGraphModel dx="1646" dy="1143" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1200" math="0" shadow="0">
+    <mxGraphModel dx="1647" dy="1143" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1200" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="XK04npHNNBy1Ssv5J_tG-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;rgmii_phy_if (125MHz)&lt;/font&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;dedicated DDR primitives&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;In Band Status extraction&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;4bit DDR -&amp;gt; 8 bit SDR&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="XK04npHNNBy1Ssv5J_tG-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;rgmii_phy_if.sv (125MHz/RX CLK)&lt;/font&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;dedicated DDR primitives&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;In Band Status extraction&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;4bit DDR -&amp;gt; 8 bit SDR&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="490" width="230" x="250" y="260" as="geometry" />
         </mxCell>
         <mxCell id="XK04npHNNBy1Ssv5J_tG-2" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="XK04npHNNBy1Ssv5J_tG-1" value="">
@@ -18,7 +18,7 @@
             <mxPoint x="64" y="19" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="XK04npHNNBy1Ssv5J_tG-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;eth_mac_1g (125MHz)&lt;/font&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 24px;&quot;&gt;Error Signalling&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 24px;&quot;&gt;Framing and padding&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 24px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;CRC engine&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="XK04npHNNBy1Ssv5J_tG-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;mac.sv (125MHz/RX CLK)&lt;/font&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 24px;&quot;&gt;Error Signalling&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 24px;&quot;&gt;Framing and padding&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 24px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;CRC engine&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="490" width="230" x="740" y="260" as="geometry" />
         </mxCell>
         <mxCell id="XK04npHNNBy1Ssv5J_tG-5" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
@@ -41,7 +41,35 @@
             <mxPoint x="1230" y="504.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="XK04npHNNBy1Ssv5J_tG-9" connectable="0" parent="XK04npHNNBy1Ssv5J_tG-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=24;" value="&lt;font&gt;AXI-Stream&lt;/font&gt;" vertex="1">
+        <mxCell id="XK04npHNNBy1Ssv5J_tG-9" connectable="0" parent="XK04npHNNBy1Ssv5J_tG-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=24;" value="8bit GMII" vertex="1">
+          <mxGeometry relative="1" x="-0.5367" y="-6" as="geometry">
+            <mxPoint x="64" y="19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1mskZNh1RaX0F_H00K-D-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;sync_fifo&lt;/font&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 24px;&quot;&gt;throws away invalid packets&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 24px;&quot;&gt;holds data while packet is still in transmission&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="490" width="230" x="1770" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="1mskZNh1RaX0F_H00K-D-2" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1510" y="514.5" as="sourcePoint" />
+            <mxPoint x="1750" y="514.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1mskZNh1RaX0F_H00K-D-3" connectable="0" parent="1mskZNh1RaX0F_H00K-D-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=24;" value="&lt;font&gt;AXI-Stream&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.5367" y="-6" as="geometry">
+            <mxPoint x="64" y="19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1mskZNh1RaX0F_H00K-D-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Crossbar&lt;/font&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 24px;&quot;&gt;Arbitrates between ports&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 24px;&quot;&gt;allows multiple connections at once&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="490" width="230" x="2280" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="1mskZNh1RaX0F_H00K-D-5" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="2020" y="524.5" as="sourcePoint" />
+            <mxPoint x="2260" y="524.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1mskZNh1RaX0F_H00K-D-6" connectable="0" parent="1mskZNh1RaX0F_H00K-D-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=24;" value="&lt;font&gt;AXI-Stream&lt;/font&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.5367" y="-6" as="geometry">
             <mxPoint x="64" y="19" as="offset" />
           </mxGeometry>
