@@ -1,4 +1,7 @@
 package interfaces;
+  parameter int AXI_DATA_WIDTH = 64;  // must be multiple of 8
+  parameter int NUM_BYTES = AXI_DATA_WIDTH / 8;
+  parameter int NUM_PORTS = 4;
 
   typedef struct packed {
     logic tx_clk;
@@ -32,6 +35,22 @@ package interfaces;
     logic rx_packet_last;
     logic rx_rst_n;
   } mac_fifo_rx_t;
+
+  typedef struct packed {
+    logic [AXI_DATA_WIDTH-1:0] rxd;
+    logic rx_data_valid;
+    logic rx_packet_invalid;
+    logic rx_packet_last;
+    logic [NUM_BYTES-1:0] tkeep;
+  } fifo_expanded_rx_t;
+
+  typedef struct packed {
+    logic [AXI_DATA_WIDTH-1:0] tdata;
+    logic tvalid;
+    logic tlast;
+    logic [NUM_PORTS-1:0] tdest;
+    logic [NUM_BYTES-1:0] tkeep;
+  } axi_stream_t;
 
   typedef enum logic [2:0] {
     M_1000,

@@ -55,7 +55,7 @@ module mac (
     if (!rx_rst_n) begin
       low_nibble <= '0;
       odd <= 1'b0;
-    end else if (current_state == IDLE) begin
+    end else if (current_state != READING && !phy_rx_i.rx_dv) begin
       odd <= 1'b0;
     end else if (current_state == READING && mii_mode) begin
       if (!odd) begin
