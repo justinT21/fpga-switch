@@ -37,12 +37,25 @@ package interfaces;
   } mac_fifo_rx_t;
 
   typedef struct packed {
+    logic [7:0] txd;
+    logic tx_data_valid;
+    logic tx_packet_last;
+  } mac_fifo_tx_t;
+
+  typedef struct packed {
     logic [AXI_DATA_WIDTH-1:0] rxd;
     logic rx_data_valid;
     logic rx_packet_invalid;
     logic rx_packet_last;
     logic [NUM_BYTES-1:0] tkeep;
   } fifo_expanded_rx_t;
+
+  typedef struct packed {
+    logic [AXI_DATA_WIDTH-1:0] txd;
+    logic tx_data_valid;
+    logic tx_packet_last;
+    logic [NUM_BYTES-1:0] tkeep;
+  } fifo_expanded_tx_t;
 
   typedef struct packed {
     logic [AXI_DATA_WIDTH-1:0] tdata;

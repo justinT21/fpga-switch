@@ -4,6 +4,7 @@ module crc32 (
     input [7:0] data_i,
     input data_valid_i,
     input init_i,
+    output logic [31:0] crc_o,
     output crc_valid_o  // 1 cycle latency
 );
   localparam logic [31:0] Crc32ResidueValue = 32'h2144df1c;
@@ -34,5 +35,5 @@ module crc32 (
   );
 
   assign crc_valid_o = (lfsr_state == ~Crc32ResidueValue);
-
+  assign crc_o = ~lfsr_state;
 endmodule
